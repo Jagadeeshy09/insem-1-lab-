@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Nested Routes (No Framework)</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    nav a { margin-right: 10px; text-decoration: none; color: blue; }
+    nav a.active { font-weight: bold; color: darkred; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const app = document.getElementById("app");
+
+    // Render based on hash
+    function render() {
+      const hash = location.hash || "#/";
+      if (hash === "#/" || hash === "") {
+        app.innerHTML = `<h2>Home</h2><a href="#/dashboard">Go to Dashboard</a>`;
+      }
+      else if (hash.startsWith("#/dashboard")) {
+        app.innerHTML = `
+          <h2>Dashboard</h2>
+          <nav>
+            <a href="#/dashboard/profile">Profile</a>
+            <a href="#/dashboard/settings">Settings</a>
+          </nav>
+          <div id="outlet"></div>
+        `;
+        const outlet = document.getElementById("outlet");
+        if (hash === "#/dashboard" || hash === "#/dashboard/") {
+          outlet.innerHTML = "<p>Welcome to your Dashboard!</p>";
+        } else if (hash === "#/dashboard/profile") {
+          outlet.innerHTML = "<h3>Profile Page</h3><p>Your info here.</p>";
+        } else if (hash === "#/dashboard/settings") {
+          outlet.innerHTML = "<h3>Settings Page</h3><p>Adjust your preferences.</p>";
+        }
+      } else {
+        app.innerHTML = `<h2>404 Page Not Found</h2><a href="#/">Go Home</a>`;
+      }
+      highlightActive();
+    }
+
+    // Highlight active link
+    function highlightActive() {
+      document.querySelectorAll("nav a").forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === location.hash);
+      });
+    }
+
+    window.addEventListener("hashchange", render);
+    render(); // Initial load
+  </script>
+</body>
+</html>
